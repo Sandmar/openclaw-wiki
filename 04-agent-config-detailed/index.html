@@ -1,0 +1,3126 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="OpenClaw 多渠道 AI 网关详细分析文档">
+      
+      
+        <meta name="author" content="OpenClaw Wiki Contributors">
+      
+      
+      
+        <link rel="prev" href="../03-dreaming/">
+      
+      
+        <link rel="next" href="../05-channel-config-detailed/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>04 - Agent 配置详解 - OpenClaw 技术 Wiki</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#03-agent" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="OpenClaw 技术 Wiki" class="md-header__button md-logo" aria-label="OpenClaw 技术 Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            OpenClaw 技术 Wiki
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              04 - Agent 配置详解
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  首页
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../01-openclaw-runflow/" class="md-tabs__link">
+          
+  
+  
+  核心概念
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  配置详解
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../session-and-memory/01-session-and-memory-workflow/" class="md-tabs__link">
+          
+  
+  
+  会话与记忆详解
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="OpenClaw 技术 Wiki" class="md-nav__button md-logo" aria-label="OpenClaw 技术 Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    OpenClaw 技术 Wiki
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    核心概念
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    核心概念
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-openclaw-runflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 - OpenClaw 运行流程介绍
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-openclawjson-config/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 - openclaw.json 完整配置项参考
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-dreaming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 - 梦境（Dreaming）后台记忆巩固系统
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    配置详解
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    配置详解
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 - Agent 配置详解
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 - Agent 配置详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        概述
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        目录
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agents 配置结构
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-defaults" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent 默认配置 (defaults)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agent 默认配置 (defaults)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基础路径配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        引导与上下文注入
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        模型配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        图片与媒体处理
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        时间与时区
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        行为默认值
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        并发与超时
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        心跳配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#compaction" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        上下文压缩 (compaction)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#contextpruning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        上下文修剪 (contextPruning)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#blockstreaming" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        流式输出分块 (blockStreaming)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#humandelay" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        人工延迟 (humanDelay)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#typingmode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        打字机效果 (typingMode)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#sandbox" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        沙箱配置 (sandbox)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#agent-list" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Agent 列表配置 (list)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Agent 列表配置 (list)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        基础标识配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        覆盖默认配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        技能配置
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#identity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        身份配置 (identity)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#groupchat" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        群组聊天配置 (groupChat)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#runtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        运行时配置 (runtime)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#subagents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        子代理配置 (subagents)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#tools" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        工具权限配置 (tools)
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        完整配置示例
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        常见用例配置
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="常见用例配置">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        场景 1：追求质量的主助手
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        场景 2：快速响应助手
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        场景 3：专门的代码开发 Agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        场景 4：只读文档问答
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        下一步
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-channel-config-detailed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 - Channel 配置详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-models-config-detailed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 - Models 配置详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-skill-config-detailed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 - Skill 配置详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08-plugins-config-detailed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 - Plugins 插件配置详解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    会话与记忆详解
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    会话与记忆详解
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../session-and-memory/01-session-and-memory-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 - 会话与记忆工作流程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../session-and-memory/02-OpenClaw-Context-Memory-Optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 - OpenClaw 上下文记忆优化
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="03-agent">03 - Agent 配置详解<a class="headerlink" href="#03-agent" title="Permanent link">&para;</a></h1>
+<p>本文档基于 OpenClaw 版本 <strong>2026.4.14</strong>。</p>
+<h2 id="_1">概述<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>在 OpenClaw 中，<strong>Agent</strong> 是执行 LLM 对话和工具调用的核心单元。每个 Agent 都有独立的配置，可以根据不同的使用场景进行定制。</p>
+<p>本文档详细讲解 Agent 配置的每个选项及其作用。</p>
+<h2 id="_2">目录<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#structure">Agents 配置结构</a></li>
+<li><a href="#defaults">Agent 默认配置 (defaults)</a></li>
+<li><a href="#basic paths">基础路径配置</a></li>
+<li><a href="#bootstrap">引导与上下文注入</a></li>
+<li><a href="#model-config">模型配置</a></li>
+<li><a href="#time">时间与时区</a></li>
+<li><a href="#media">媒体处理</a></li>
+<li><a href="#defaults-2">行为默认值</a></li>
+<li><a href="#concurrency">并发与超时</a></li>
+<li><a href="#heartbeat">心跳配置</a></li>
+<li><a href="#compaction">上下文压缩 (compaction)</a></li>
+<li><a href="#context-pruning">上下文修剪 (contextPruning)</a></li>
+<li><a href="#block-streaming">流式输出分块 (blockStreaming)</a></li>
+<li><a href="#human-delay">人工延迟 (humanDelay)</a></li>
+<li><a href="#typing-mode">打字机效果 (typingMode)</a></li>
+<li><a href="#sandbox">沙箱配置 (sandbox)</a></li>
+<li><a href="#agent-list">Agent 列表配置 (list)</a></li>
+<li><a href="#basic-id">基础标识配置</a></li>
+<li><a href="#override-defaults">覆盖默认配置</a></li>
+<li><a href="#identity">身份配置 (identity)</a></li>
+<li><a href="#group-chat">群组聊天配置 (groupChat)</a></li>
+<li><a href="#runtime">运行时配置 (runtime)</a></li>
+<li><a href="#subagents">子代理配置 (subagents)</a></li>
+<li><a href="#tools-config">工具权限配置 (tools)</a></li>
+<li><a href="#full-example">完整配置示例</a></li>
+<li><a href="#common-use-cases">常见用例配置</a></li>
+</ul>
+<hr />
+<h2 id="agents">Agents 配置结构 <a id="structure"></a><a class="headerlink" href="#agents" title="Permanent link">&para;</a></h2>
+<p>Agents 配置位于 <code>openclaw.json</code> 的顶级 <code>agents</code> 节点下：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="p">{</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w">      </span><span class="c1">// 所有 Agent 共享的默认配置</span>
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="w">      </span><span class="c1">// 每个具体 Agent 可以覆盖这些配置</span>
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="w">      </span><span class="c1">// Agent 定义列表，每个元素是一个 Agent 配置</span>
+<a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">        </span><span class="nv">default</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">        </span><span class="c1">// ... 其他配置</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;coding&quot;</span><span class="p">,</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">        </span><span class="c1">// ... 其他配置</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="p">}</span>
+</code></pre></div>
+<ul>
+<li><strong>defaults</strong>：所有 Agent 的默认值，未覆盖则使用此配置</li>
+<li><strong>list</strong>：定义具体的 Agent 列表，每个 Agent 有独立的配置</li>
+</ul>
+<hr />
+<h2 id="agent-defaults">Agent 默认配置 (defaults) <a id="defaults"></a><a class="headerlink" href="#agent-defaults" title="Permanent link">&para;</a></h2>
+<p><code>agents.defaults</code> 定义所有 Agent 共享的默认配置。当具体 Agent 没有设置某个选项时，使用此处的值。</p>
+<h3 id="_3">基础路径配置 <a id="basic paths"></a><a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="p">{</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">      </span><span class="nv">workspace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/.openclaw/workspace&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">      </span><span class="nv">repoRoot</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/Projects/openclaw&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">      </span><span class="nv">agentDir</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/.openclaw/agents/{id}&quot;</span><span class="p">,</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">      </span><span class="nv">skipBootstrap</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>workspace</code></td>
+<td>string</td>
+<td><code>~/.openclaw/workspace</code></td>
+<td>默认工作区路径，文件工具操作的基准目录</td>
+</tr>
+<tr>
+<td><code>repoRoot</code></td>
+<td>string</td>
+<td>-</td>
+<td>可选的仓库根目录，会显示在 system prompt 的 Runtime 行，帮助 LLM 了解代码位置</td>
+</tr>
+<tr>
+<td><code>agentDir</code></td>
+<td>string</td>
+<td><code>~/.openclaw/agents/{id}</code></td>
+<td>Agent 数据目录，用于存储持久化数据、记忆等。<code>{id}</code> 会被替换为 Agent ID</td>
+</tr>
+<tr>
+<td><code>skipBootstrap</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>是否跳过引导文件加载。引导文件指 <code>agent.md</code>、<code>redlines.md</code> 等预加载到上下文的文件</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">引导与上下文注入 <a id="bootstrap"></a><a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="p">{</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">      </span><span class="nv">contextInjection</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;always&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">      </span><span class="nv">bootstrapMaxChars</span><span class="p">:</span><span class="w"> </span><span class="mf">20000</span><span class="p">,</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">      </span><span class="nv">bootstrapTotalMaxChars</span><span class="p">:</span><span class="w"> </span><span class="mf">150000</span><span class="p">,</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">      </span><span class="nv">bootstrapPromptTruncationWarning</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;once&quot;</span><span class="p">,</span>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>contextInjection</code></td>
+<td>enum</td>
+<td><code>always</code></td>
+<td>上下文注入时机：<br><code>always</code> - 每次对话都注入<br><code>first_message</code> - 仅第一次对话注入</td>
+</tr>
+<tr>
+<td><code>bootstrapMaxChars</code></td>
+<td>number</td>
+<td><code>20000</code></td>
+<td><strong>单个</strong>引导文件最大字符数，超出会截断</td>
+</tr>
+<tr>
+<td><code>bootstrapTotalMaxChars</code></td>
+<td>number</td>
+<td><code>150000</code></td>
+<td><strong>所有</strong>引导文件总字符数上限，超出会截断</td>
+</tr>
+<tr>
+<td><code>bootstrapPromptTruncationWarning</code></td>
+<td>enum</td>
+<td><code>once</code></td>
+<td>截断时是否警告：<br><code>once</code> - 每个会话只警告一次<br><code>always</code> - 每次截断都警告<br><code>off</code> - 不警告</td>
+</tr>
+</tbody>
+</table>
+<p><strong>引导文件说明：</strong></p>
+<p>OpenClaw 会自动从 <code>agentDir</code> 加载以下文件：</p>
+<ul>
+<li><code>agent.md</code> - Agent 自定义系统提示</li>
+<li><code>redlines.md</code> - 红线规则（禁止做的事）</li>
+<li><code>HEARTBEAT.md</code> - 心跳任务提示</li>
+<li><code>bootstrap/</code> 目录下的所有文件</li>
+</ul>
+<p>这些文件会在对话开始前注入到上下文中。</p>
+<h3 id="_5">模型配置 <a id="model-config"></a><a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="p">{</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">      </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">        </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-opus-4-6&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="nv">fallbacks</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;minimax/MiniMax-M2.7&quot;</span><span class="p">],</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">      </span><span class="nv">imageModel</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">        </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openrouter/qwen/qwen-2.5-vl-72b-instruct:free&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="nv">fallbacks</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;openrouter/google/gemini-2.0-flash-vision:free&quot;</span><span class="p">],</span>
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a><span class="w">      </span><span class="nv">imageGenerationModel</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a><span class="w">        </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openai/gpt-image-1&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a><span class="w">        </span><span class="nv">fallbacks</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;google/gemini-3.1-flash-image-preview&quot;</span><span class="p">],</span>
+<a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a><span class="w">      </span><span class="nv">videoGenerationModel</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a><span class="w">        </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;qwen/wan2.6-t2v&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a><span class="w">        </span><span class="nv">fallbacks</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;qwen/wan2.6-i2v&quot;</span><span class="p">],</span>
+<a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a><span class="w">      </span><span class="nv">pdfModel</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a><span class="w">        </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-opus-4-6&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a><span class="w">        </span><span class="nv">fallbacks</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;openai/gpt-5.4-mini&quot;</span><span class="p">],</span>
+<a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a><span class="w">      </span><span class="nv">params</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">cacheRetention</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;long&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a><span class="w">      </span><span class="nv">embeddedHarness</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a><span class="w">        </span><span class="nv">runtime</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;auto&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a><span class="w">        </span><span class="nv">fallback</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;pi&quot;</span><span class="p">,</span>
+<a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>model.primary</code></td>
+<td>string</td>
+<td>-</td>
+<td>主模型 ID，格式 <code>provider/model_name</code></td>
+</tr>
+<tr>
+<td><code>model.fallbacks</code></td>
+<td>string[]</td>
+<td><code>[]</code></td>
+<td>备用模型列表，主模型失败时按顺序重试</td>
+</tr>
+<tr>
+<td><code>imageModel</code></td>
+<td>object</td>
+<td>-</td>
+<td>视觉理解模型（处理图片输入）</td>
+</tr>
+<tr>
+<td><code>imageGenerationModel</code></td>
+<td>object</td>
+<td>-</td>
+<td>图片生成模型（文生图、图生图）</td>
+</tr>
+<tr>
+<td><code>videoGenerationModel</code></td>
+<td>object</td>
+<td>-</td>
+<td>视频生成模型</td>
+</tr>
+<tr>
+<td><code>pdfModel</code></td>
+<td>object</td>
+<td>-</td>
+<td>PDF 处理模型（分析 PDF 内容）</td>
+</tr>
+<tr>
+<td><code>params</code></td>
+<td>object</td>
+<td><code>{}</code></td>
+<td>全局模型参数，会传递给底层提供商。比如 <code>{ temperature: 0.7, max_tokens: 4096 }</code></td>
+</tr>
+<tr>
+<td><code>embeddedHarness.runtime</code></td>
+<td>string</td>
+<td><code>auto</code></td>
+<td>嵌入式 harness 运行时，<code>auto</code> 自动检测</td>
+</tr>
+<tr>
+<td><code>embeddedHarness.fallback</code></td>
+<td>string</td>
+<td><code>pi</code></td>
+<td>兜底运行时</td>
+</tr>
+</tbody>
+</table>
+<p><strong>模型回退机制：</strong></p>
+<p>当主模型调用失败（网络错误、过载、超时等），OpenClaw 会自动按顺序尝试 <code>fallbacks</code> 列表中的模型，直到成功或全部失败。</p>
+<p><strong>模型格式示例：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>anthropic/claude-opus-4-6
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>openai/gpt-5.4
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>google/gemini-3-pro
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>minimax/MiniMax-M2.7
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>openrouter/anthropic/claude-sonnet-4
+</code></pre></div>
+<h3 id="_6">图片与媒体处理 <a id="media"></a><a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="p">{</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">      </span><span class="nv">imageMaxDimensionPx</span><span class="p">:</span><span class="w"> </span><span class="mf">1200</span><span class="p">,</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">      </span><span class="nv">pdfMaxBytesMb</span><span class="p">:</span><span class="w"> </span><span class="mf">10</span><span class="p">,</span>
+<a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="w">      </span><span class="nv">pdfMaxPages</span><span class="p">:</span><span class="w"> </span><span class="mf">20</span><span class="p">,</span>
+<a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">      </span><span class="nv">mediaMaxMb</span><span class="p">:</span><span class="w"> </span><span class="mf">5</span><span class="p">,</span>
+<a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imageMaxDimensionPx</code></td>
+<td>number</td>
+<td><code>1200</code></td>
+<td>图片最长边最大像素，超出会缩放。降低可减少 token 消耗</td>
+</tr>
+<tr>
+<td><code>pdfMaxBytesMb</code></td>
+<td>number</td>
+<td><code>10</code></td>
+<td>PDF 文件最大体积（MB），超出会拒绝处理</td>
+</tr>
+<tr>
+<td><code>pdfMaxPages</code></td>
+<td>number</td>
+<td><code>20</code></td>
+<td>PDF 最大页数，超出会拒绝处理</td>
+</tr>
+<tr>
+<td><code>mediaMaxMb</code></td>
+<td>number</td>
+<td><code>5</code></td>
+<td>普通媒体文件最大体积（MB）</td>
+</tr>
+</tbody>
+</table>
+<p>缩放图片是为了控制 token 数量。如果需要更高精度，可以增大到 <code>1600</code> 或 <code>2000</code>。</p>
+<h3 id="_7">时间与时区 <a id="time"></a><a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="p">{</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">      </span><span class="nv">userTimezone</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;America/Chicago&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">      </span><span class="nv">timeFormat</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;auto&quot;</span><span class="p">,</span>
+<a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>userTimezone</code></td>
+<td>string</td>
+<td>服务器本地时区</td>
+<td>用户所在时区，格式为 IANA 时区名，比如 <code>Asia/Shanghai</code>、<code>Europe/London</code></td>
+</tr>
+<tr>
+<td><code>timeFormat</code></td>
+<td>string</td>
+<td><code>auto</code></td>
+<td>时间格式，<code>auto</code> 根据语言自动选择</td>
+</tr>
+</tbody>
+</table>
+<p>时区会影响：
+- System prompt 中的当前时间
+- 定时任务触发时间
+- 会话重置时间</p>
+<p><strong>常用时区：</strong></p>
+<ul>
+<li>中国北京时间：<code>Asia/Shanghai</code></li>
+<li>美国纽约：<code>America/New_York</code></li>
+<li>美国芝加哥：<code>America/Chicago</code></li>
+<li>英国伦敦：<code>Europe/London</code></li>
+<li>日本东京：<code>Asia/Tokyo</code></li>
+</ul>
+<h3 id="_8">行为默认值 <a id="defaults-2"></a><a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="p">{</span>
+<a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">      </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;low&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">      </span><span class="nv">verboseDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;off&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">      </span><span class="nv">elevatedDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;on&quot;</span><span class="p">,</span>
+<a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="w">      </span><span class="nv">contextTokens</span><span class="p">:</span><span class="w"> </span><span class="mf">200000</span><span class="p">,</span>
+<a id="__codelineno-7-8" name="__codelineno-7-8" href="#__codelineno-7-8"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-7-9" name="__codelineno-7-9" href="#__codelineno-7-9"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-7-10" name="__codelineno-7-10" href="#__codelineno-7-10"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>thinkingDefault</code></td>
+<td>enum</td>
+<td><code>low</code></td>
+<td>默认思考深度：<br><code>off</code> - 关闭<br><code>minimal</code> - 最少<br><code>low</code> - 低<br><code>medium</code> - 中<br><code>high</code> - 高<br><code>xhigh</code> - 极高<br><code>adaptive</code> - 自适应</td>
+</tr>
+<tr>
+<td><code>verboseDefault</code></td>
+<td>enum</td>
+<td><code>off</code></td>
+<td>默认详细输出级别：<br><code>off</code> - 关闭<br><code>on</code> - 打开<br><code>full</code> - 完整</td>
+</tr>
+<tr>
+<td><code>elevatedDefault</code></td>
+<td>enum</td>
+<td><code>on</code></td>
+<td>默认高级权限：<br><code>off</code> - 关闭<br><code>on</code> - 打开<br><code>ask</code> - 每次询问<br><code>full</code> - 完全开放</td>
+</tr>
+<tr>
+<td><code>contextTokens</code></td>
+<td>number</td>
+<td><code>200000</code></td>
+<td>上下文最大 token 数，到达后触发压缩。此值应小于模型实际上下文窗口</td>
+</tr>
+</tbody>
+</table>
+<p><strong>thinking（思考）：</strong></p>
+<p>思考深度控制 LLM 在回答前是否进行内部推理思考。越高思考深度通常质量越好，但耗时更长、消耗更多 token。</p>
+<p><strong>elevated（高级权限）：</strong></p>
+<p>高级权限允许执行危险操作（如写入文件、执行命令）。可以设置为 <code>ask</code> 让用户每次确认。</p>
+<h3 id="_9">并发与超时 <a id="concurrency"></a><a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="p">{</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">      </span><span class="nv">timeoutSeconds</span><span class="p">:</span><span class="w"> </span><span class="mf">600</span><span class="p">,</span>
+<a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">      </span><span class="nv">maxConcurrent</span><span class="p">:</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span>
+<a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-8-8" name="__codelineno-8-8" href="#__codelineno-8-8"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timeoutSeconds</code></td>
+<td>number</td>
+<td><code>600</code></td>
+<td>Agent 运行超时（秒），超时后强制终止</td>
+</tr>
+<tr>
+<td><code>maxConcurrent</code></td>
+<td>number</td>
+<td><code>4</code></td>
+<td>所有会话中最大并行运行的 Agent 任务数，超出会排队</td>
+</tr>
+</tbody>
+</table>
+<p><code>maxConcurrent</code> 限制全局并行度，保护 API 配额和服务器资源。</p>
+<h3 id="_10">心跳配置 <a id="heartbeat"></a><a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="p">{</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">      </span><span class="nv">heartbeat</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="w">        </span><span class="nv">every</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;30m&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="w">        </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openai/gpt-5.4-mini&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="w">        </span><span class="nv">includeReasoning</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="w">        </span><span class="nv">includeSystemPromptSection</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="w">        </span><span class="nv">lightContext</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="w">        </span><span class="nv">isolatedSession</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="w">        </span><span class="nv">session</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a><span class="w">        </span><span class="nv">to</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;+15555550123&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a><span class="w">        </span><span class="nv">directPolicy</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;allow&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a><span class="w">        </span><span class="nv">target</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;none&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a><span class="w">        </span><span class="nv">prompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Read HEARTBEAT.md if it exists...&quot;</span><span class="p">,</span>
+<a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a><span class="w">        </span><span class="nv">ackMaxChars</span><span class="p">:</span><span class="w"> </span><span class="mf">300</span><span class="p">,</span>
+<a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a><span class="w">        </span><span class="nv">suppressToolErrorWarnings</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a><span class="w">        </span><span class="nv">timeoutSeconds</span><span class="p">:</span><span class="w"> </span><span class="mf">45</span><span class="p">,</span>
+<a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a><span class="p">}</span>
+</code></pre></div>
+<p>心跳是定期唤醒 Agent 自动执行任务的机制。</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>every</code></td>
+<td>duration</td>
+<td>-</td>
+<td>心跳间隔，比如 <code>30m</code>、<code>1h</code>、<code>6h</code>，<code>0m</code> 禁用</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>string</td>
+<td>-</td>
+<td>运行心跳使用的模型，默认使用 agent 主模型</td>
+</tr>
+<tr>
+<td><code>includeReasoning</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>是否在心跳中包含推理历史</td>
+</tr>
+<tr>
+<td><code>includeSystemPromptSection</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>是否包含系统提示部分</td>
+</tr>
+<tr>
+<td><code>lightContext</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>使用轻量上下文，减少 token</td>
+</tr>
+<tr>
+<td><code>isolatedSession</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>是否在独立会话运行</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>string</td>
+<td><code>main</code></td>
+<td>目标会话 ID</td>
+</tr>
+<tr>
+<td><code>to</code></td>
+<td>string</td>
+<td>-</td>
+<td>发送结果到哪个用户（Peer ID）</td>
+</tr>
+<tr>
+<td><code>directPolicy</code></td>
+<td>enum</td>
+<td><code>allow</code></td>
+<td>直接发送策略</td>
+</tr>
+<tr>
+<td><code>target</code></td>
+<td>enum</td>
+<td><code>none</code></td>
+<td>目标：<code>none</code> 不发送，<code>to</code> 发送到指定用户</td>
+</tr>
+<tr>
+<td><code>prompt</code></td>
+<td>string</td>
+<td>-</td>
+<td>自定义心跳提示</td>
+</tr>
+<tr>
+<td><code>ackMaxChars</code></td>
+<td>number</td>
+<td><code>300</code></td>
+<td>确认消息最大字符数</td>
+</tr>
+<tr>
+<td><code>suppressToolErrorWarnings</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>是否抑制工具错误警告</td>
+</tr>
+<tr>
+<td><code>timeoutSeconds</code></td>
+<td>number</td>
+<td><code>45</code></td>
+<td>心跳超时秒数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>典型用途：</strong></p>
+<ul>
+<li>定期整理记忆</li>
+<li>每日总结</li>
+<li>监控系统状态</li>
+<li>定时提醒</li>
+</ul>
+<h3 id="compaction">上下文压缩 (compaction) <a id="compaction"></a><a class="headerlink" href="#compaction" title="Permanent link">&para;</a></h3>
+<p>当对话上下文过长，接近 <code>contextTokens</code> 限制时，OpenClaw 会自动触发上下文压缩，总结旧内容减少 token 消耗。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">{</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">      </span><span class="nv">compaction</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">        </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;safeguard&quot;</span><span class="p">,</span>
+<a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">        </span><span class="nv">timeoutSeconds</span><span class="p">:</span><span class="w"> </span><span class="mf">900</span><span class="p">,</span>
+<a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">        </span><span class="nv">reserveTokensFloor</span><span class="p">:</span><span class="w"> </span><span class="mf">24000</span><span class="p">,</span>
+<a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="w">        </span><span class="nv">identifierPolicy</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;strict&quot;</span><span class="p">,</span>
+<a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="w">        </span><span class="nv">identifierInstructions</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Preserve deployment IDs, ticket IDs, and host:port pairs exactly.&quot;</span><span class="p">,</span>
+<a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">        </span><span class="nv">postCompactionSections</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;Session Startup&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Red Lines&quot;</span><span class="p">],</span>
+<a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a><span class="w">        </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openrouter/anthropic/claude-sonnet-4-6&quot;</span><span class="p">,</span>
+<a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="w">        </span><span class="nv">notifyUser</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-10-13" name="__codelineno-10-13" href="#__codelineno-10-13"></a><span class="w">        </span><span class="nv">memoryFlush</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-10-14" name="__codelineno-10-14" href="#__codelineno-10-14"></a><span class="w">          </span><span class="nv">enabled</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-10-15" name="__codelineno-10-15" href="#__codelineno-10-15"></a><span class="w">          </span><span class="nv">softThresholdTokens</span><span class="p">:</span><span class="w"> </span><span class="mf">6000</span><span class="p">,</span>
+<a id="__codelineno-10-16" name="__codelineno-10-16" href="#__codelineno-10-16"></a><span class="w">          </span><span class="nv">systemPrompt</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Session nearing compaction. Store durable memories now.&quot;</span><span class="p">,</span>
+<a id="__codelineno-10-17" name="__codelineno-10-17" href="#__codelineno-10-17"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-10-18" name="__codelineno-10-18" href="#__codelineno-10-18"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-10-19" name="__codelineno-10-19" href="#__codelineno-10-19"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-10-20" name="__codelineno-10-20" href="#__codelineno-10-20"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-10-21" name="__codelineno-10-21" href="#__codelineno-10-21"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td>enum</td>
+<td><code>safeguard</code></td>
+<td>压缩模式：<br><code>off</code> - 禁用压缩<br><code>safeguard</code> - 达到限制才压缩<br><code>aggressive</code> - 积极压缩</td>
+</tr>
+<tr>
+<td><code>timeoutSeconds</code></td>
+<td>number</td>
+<td><code>900</code></td>
+<td>压缩超时秒数</td>
+</tr>
+<tr>
+<td><code>reserveTokensFloor</code></td>
+<td>number</td>
+<td><code>24000</code></td>
+<td>压缩后保留至少这么多 token 给新对话</td>
+</tr>
+<tr>
+<td><code>identifierPolicy</code></td>
+<td>enum</td>
+<td><code>strict</code></td>
+<td>标识符策略，压缩时如何处理 ID、地址等</td>
+</tr>
+<tr>
+<td><code>identifierInstructions</code></td>
+<td>string</td>
+<td>-</td>
+<td>自定义标识符保留指令</td>
+</tr>
+<tr>
+<td><code>postCompactionSections</code></td>
+<td>string[]</td>
+<td>-</td>
+<td>压缩后需要重新保留完整内容的章节</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>string</td>
+<td>-</td>
+<td>用于压缩的模型，默认使用当前 agent 模型</td>
+</tr>
+<tr>
+<td><code>notifyUser</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>压缩时是否通知用户</td>
+</tr>
+<tr>
+<td><code>memoryFlush.enabled</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>压缩前是否提示 Agent 将记忆写入持久存储</td>
+</tr>
+<tr>
+<td><code>memoryFlush.softThresholdTokens</code></td>
+<td>number</td>
+<td><code>6000</code></td>
+<td>距离限制还有多少 token 时触发记忆写入提示</td>
+</tr>
+<tr>
+<td><code>memoryFlush.systemPrompt</code></td>
+<td>string</td>
+<td>-</td>
+<td>自定义记忆写入提示</td>
+</tr>
+</tbody>
+</table>
+<p>压缩不会丢失重要信息，但会改变原文，以 LLM 总结形式保留。</p>
+<h3 id="contextpruning">上下文修剪 (contextPruning) <a id="context-pruning"></a><a class="headerlink" href="#contextpruning" title="Permanent link">&para;</a></h3>
+<p>上下文修剪是另一种上下文大小控制策略，主要修剪旧的工具结果。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="p">{</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="w">      </span><span class="nv">contextPruning</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a><span class="w">        </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cache-ttl&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a><span class="w">        </span><span class="nv">ttl</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1h&quot;</span><span class="p">,</span>
+<a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a><span class="w">        </span><span class="nv">keepLastAssistants</span><span class="p">:</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span>
+<a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="w">        </span><span class="nv">softTrimRatio</span><span class="p">:</span><span class="w"> </span><span class="mf">0.3</span><span class="p">,</span>
+<a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="w">        </span><span class="nv">hardClearRatio</span><span class="p">:</span><span class="w"> </span><span class="mf">0.5</span><span class="p">,</span>
+<a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="w">        </span><span class="nv">minPrunableToolChars</span><span class="p">:</span><span class="w"> </span><span class="mf">50000</span><span class="p">,</span>
+<a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a><span class="w">        </span><span class="nv">softTrim</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">maxChars</span><span class="p">:</span><span class="w"> </span><span class="mf">4000</span><span class="p">,</span><span class="w"> </span><span class="nv">headChars</span><span class="p">:</span><span class="w"> </span><span class="mf">1500</span><span class="p">,</span><span class="w"> </span><span class="nv">tailChars</span><span class="p">:</span><span class="w"> </span><span class="mf">1500</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a><span class="w">        </span><span class="nv">hardClear</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">enabled</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span><span class="w"> </span><span class="nv">placeholder</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;[Old tool result content cleared]&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a><span class="w">        </span><span class="nv">tools</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">deny</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;browser&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;canvas&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-11-16" name="__codelineno-11-16" href="#__codelineno-11-16"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-11-17" name="__codelineno-11-17" href="#__codelineno-11-17"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td>enum</td>
+<td><code>cache-ttl</code></td>
+<td>修剪模式：<br><code>off</code> - 禁用<br><code>cache-ttl</code> - 基于 TTL 修剪旧内容</td>
+</tr>
+<tr>
+<td><code>ttl</code></td>
+<td>duration</td>
+<td><code>1h</code></td>
+<td>内容存活时间，超过此时间的工具结果可能被修剪</td>
+</tr>
+<tr>
+<td><code>keepLastAssistants</code></td>
+<td>number</td>
+<td><code>3</code></td>
+<td>保留最后 N 轮助手回复不修剪</td>
+</tr>
+<tr>
+<td><code>softTrimRatio</code></td>
+<td>number</td>
+<td><code>0.3</code></td>
+<td>软修剪比例</td>
+</tr>
+<tr>
+<td><code>hardClearRatio</code></td>
+<td>number</td>
+<td><code>0.5</code></td>
+<td>硬清除比例</td>
+</tr>
+<tr>
+<td><code>minPrunableToolChars</code></td>
+<td>number</td>
+<td><code>50000</code></td>
+<td>工具结果最少多少字符才考虑修剪</td>
+</tr>
+<tr>
+<td><code>softTrim.maxChars</code></td>
+<td>number</td>
+<td><code>4000</code></td>
+<td>软修剪后最大字符数</td>
+</tr>
+<tr>
+<td><code>softTrim.headChars</code></td>
+<td>number</td>
+<td><code>1500</code></td>
+<td>保留头部字符数</td>
+</tr>
+<tr>
+<td><code>softTrim.tailChars</code></td>
+<td>number</td>
+<td><code>1500</code></td>
+<td>保留尾部字符数</td>
+</tr>
+<tr>
+<td><code>hardClear.enabled</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>是否允许完全清除</td>
+</tr>
+<tr>
+<td><code>hardClear.placeholder</code></td>
+<td>string</td>
+<td>-</td>
+<td>清除后显示占位符</td>
+</tr>
+<tr>
+<td><code>tools.deny</code></td>
+<td>string[]</td>
+<td><code>[]</code></td>
+<td>始终修剪哪些工具</td>
+</tr>
+</tbody>
+</table>
+<p><strong>与 compaction 的区别：</strong></p>
+<ul>
+<li><strong>compaction</strong>：由 LLM 主动总结整个上下文，质量高但消耗 token 和时间</li>
+<li><strong>contextPruning</strong>：基于规则裁剪工具结果，速度快不消耗额外 token</li>
+</ul>
+<p>通常两者配合使用。</p>
+<h3 id="blockstreaming">流式输出分块 (blockStreaming) <a id="block-streaming"></a><a class="headerlink" href="#blockstreaming" title="Permanent link">&para;</a></h3>
+<p>某些渠道对单条消息长度有限制，可以将长回复分块发送。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="p">{</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">      </span><span class="nv">blockStreamingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;off&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">      </span><span class="nv">blockStreamingBreak</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;text_end&quot;</span><span class="p">,</span>
+<a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="w">      </span><span class="nv">blockStreamingChunk</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">minChars</span><span class="p">:</span><span class="w"> </span><span class="mf">800</span><span class="p">,</span><span class="w"> </span><span class="nv">maxChars</span><span class="p">:</span><span class="w"> </span><span class="mf">1200</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="w">      </span><span class="nv">blockStreamingCoalesce</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">idleMs</span><span class="p">:</span><span class="w"> </span><span class="mf">1000</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>blockStreamingDefault</code></td>
+<td>enum</td>
+<td><code>off</code></td>
+<td>默认是否分块：<code>on</code> / <code>off</code></td>
+</tr>
+<tr>
+<td><code>blockStreamingBreak</code></td>
+<td>enum</td>
+<td><code>text_end</code></td>
+<td>断句位置：<code>text_end</code> 在文本结束处分段</td>
+</tr>
+<tr>
+<td><code>blockStreamingChunk.minChars</code></td>
+<td>number</td>
+<td><code>800</code></td>
+<td>每块最小字符数</td>
+</tr>
+<tr>
+<td><code>blockStreamingChunk.maxChars</code></td>
+<td>number</td>
+<td><code>1200</code></td>
+<td>每块最大字符数</td>
+</tr>
+<tr>
+<td><code>blockStreamingCoalesce.idleMs</code></td>
+<td>number</td>
+<td><code>1000</code></td>
+<td>空闲多久后发送当前块</td>
+</tr>
+</tbody>
+</table>
+<h3 id="humandelay">人工延迟 (humanDelay) <a id="human-delay"></a><a class="headerlink" href="#humandelay" title="Permanent link">&para;</a></h3>
+<p>模拟人类打字延迟，使回复看起来更自然。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="p">{</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">      </span><span class="nv">humanDelay</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;natural&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>humanDelay.mode</code></td>
+<td>enum</td>
+<td><code>natural</code></td>
+<td>延迟模式：<br><code>off</code> - 关闭<br><code>natural</code> - 自然模拟</td>
+</tr>
+</tbody>
+</table>
+<h3 id="typingmode">打字机效果 (typingMode) <a id="typing-mode"></a><a class="headerlink" href="#typingmode" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="p">{</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">      </span><span class="nv">typingMode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;instant&quot;</span><span class="p">,</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">      </span><span class="nv">typingIntervalSeconds</span><span class="p">:</span><span class="w"> </span><span class="mf">6</span><span class="p">,</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>typingMode</code></td>
+<td>enum</td>
+<td><code>instant</code></td>
+<td>发送模式：<br><code>instant</code> - 立即发送完整内容<br><code>interval</code> - 间隔分段发送</td>
+</tr>
+<tr>
+<td><code>typingIntervalSeconds</code></td>
+<td>number</td>
+<td><code>6</code></td>
+<td>分段发送间隔秒数</td>
+</tr>
+</tbody>
+</table>
+<h3 id="sandbox">沙箱配置 (sandbox) <a id="sandbox"></a><a class="headerlink" href="#sandbox" title="Permanent link">&para;</a></h3>
+<p>沙箱为代码执行提供隔离环境，防止代码危害主系统。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="p">{</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="w">      </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="w">        </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;non-main&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a><span class="w">        </span><span class="nv">backend</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;docker&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a><span class="w">        </span><span class="nv">scope</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a><span class="w">        </span><span class="nv">workspaceAccess</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;none&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-9" name="__codelineno-15-9" href="#__codelineno-15-9"></a><span class="w">        </span><span class="nv">workspaceRoot</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/.openclaw/sandboxes&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-10" name="__codelineno-15-10" href="#__codelineno-15-10"></a><span class="w">        </span><span class="nv">docker</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-11" name="__codelineno-15-11" href="#__codelineno-15-11"></a><span class="w">          </span><span class="nv">image</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openclaw-sandbox:bookworm-slim&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-12" name="__codelineno-15-12" href="#__codelineno-15-12"></a><span class="w">          </span><span class="nv">containerPrefix</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openclaw-sbx-&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-13" name="__codelineno-15-13" href="#__codelineno-15-13"></a><span class="w">          </span><span class="nv">workdir</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/workspace&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-14" name="__codelineno-15-14" href="#__codelineno-15-14"></a><span class="w">          </span><span class="nv">readOnlyRoot</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-15-15" name="__codelineno-15-15" href="#__codelineno-15-15"></a><span class="w">          </span><span class="nv">tmpfs</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;/tmp&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/var/tmp&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/run&quot;</span><span class="p">],</span>
+<a id="__codelineno-15-16" name="__codelineno-15-16" href="#__codelineno-15-16"></a><span class="w">          </span><span class="nv">network</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;none&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-17" name="__codelineno-15-17" href="#__codelineno-15-17"></a><span class="w">          </span><span class="nv">user</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1000:1000&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-18" name="__codelineno-15-18" href="#__codelineno-15-18"></a><span class="w">          </span><span class="nv">capDrop</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;ALL&quot;</span><span class="p">],</span>
+<a id="__codelineno-15-19" name="__codelineno-15-19" href="#__codelineno-15-19"></a><span class="w">          </span><span class="nv">env</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">LANG</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;C.UTF-8&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-15-20" name="__codelineno-15-20" href="#__codelineno-15-20"></a><span class="w">          </span><span class="nv">setupCommand</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;apt-get update &amp;&amp; apt-get install -y git curl jq&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-21" name="__codelineno-15-21" href="#__codelineno-15-21"></a><span class="w">          </span><span class="nv">pidsLimit</span><span class="p">:</span><span class="w"> </span><span class="mf">256</span><span class="p">,</span>
+<a id="__codelineno-15-22" name="__codelineno-15-22" href="#__codelineno-15-22"></a><span class="w">          </span><span class="nv">memory</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1g&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-23" name="__codelineno-15-23" href="#__codelineno-15-23"></a><span class="w">          </span><span class="nv">memorySwap</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;2g&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-24" name="__codelineno-15-24" href="#__codelineno-15-24"></a><span class="w">          </span><span class="nv">cpus</span><span class="p">:</span><span class="w"> </span><span class="mf">1</span><span class="p">,</span>
+<a id="__codelineno-15-25" name="__codelineno-15-25" href="#__codelineno-15-25"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-15-26" name="__codelineno-15-26" href="#__codelineno-15-26"></a><span class="w">        </span><span class="nv">ssh</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-27" name="__codelineno-15-27" href="#__codelineno-15-27"></a><span class="w">          </span><span class="nv">target</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;user@gateway-host:22&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-28" name="__codelineno-15-28" href="#__codelineno-15-28"></a><span class="w">          </span><span class="nv">command</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ssh&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-29" name="__codelineno-15-29" href="#__codelineno-15-29"></a><span class="w">          </span><span class="nv">workspaceRoot</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/tmp/openclaw-sandboxes&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-30" name="__codelineno-15-30" href="#__codelineno-15-30"></a><span class="w">          </span><span class="nv">strictHostKeyChecking</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-15-31" name="__codelineno-15-31" href="#__codelineno-15-31"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-15-32" name="__codelineno-15-32" href="#__codelineno-15-32"></a><span class="w">        </span><span class="nv">browser</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-33" name="__codelineno-15-33" href="#__codelineno-15-33"></a><span class="w">          </span><span class="nv">enabled</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-15-34" name="__codelineno-15-34" href="#__codelineno-15-34"></a><span class="w">          </span><span class="nv">image</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openclaw-sandbox-browser:bookworm-slim&quot;</span><span class="p">,</span>
+<a id="__codelineno-15-35" name="__codelineno-15-35" href="#__codelineno-15-35"></a><span class="w">          </span><span class="nv">cdpPort</span><span class="p">:</span><span class="w"> </span><span class="mf">9222</span><span class="p">,</span>
+<a id="__codelineno-15-36" name="__codelineno-15-36" href="#__codelineno-15-36"></a><span class="w">          </span><span class="nv">vncPort</span><span class="p">:</span><span class="w"> </span><span class="mf">5900</span><span class="p">,</span>
+<a id="__codelineno-15-37" name="__codelineno-15-37" href="#__codelineno-15-37"></a><span class="w">          </span><span class="nv">headless</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-15-38" name="__codelineno-15-38" href="#__codelineno-15-38"></a><span class="w">          </span><span class="nv">enableNoVnc</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-15-39" name="__codelineno-15-39" href="#__codelineno-15-39"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-15-40" name="__codelineno-15-40" href="#__codelineno-15-40"></a><span class="w">        </span><span class="nv">prune</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-15-41" name="__codelineno-15-41" href="#__codelineno-15-41"></a><span class="w">          </span><span class="nv">idleHours</span><span class="p">:</span><span class="w"> </span><span class="mf">24</span><span class="p">,</span>
+<a id="__codelineno-15-42" name="__codelineno-15-42" href="#__codelineno-15-42"></a><span class="w">          </span><span class="nv">maxAgeDays</span><span class="p">:</span><span class="w"> </span><span class="mf">7</span><span class="p">,</span>
+<a id="__codelineno-15-43" name="__codelineno-15-43" href="#__codelineno-15-43"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-15-44" name="__codelineno-15-44" href="#__codelineno-15-44"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-15-45" name="__codelineno-15-45" href="#__codelineno-15-45"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-15-46" name="__codelineno-15-46" href="#__codelineno-15-46"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-15-47" name="__codelineno-15-47" href="#__codelineno-15-47"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td>enum</td>
+<td><code>non-main</code></td>
+<td>沙箱模式：<br><code>off</code> - 禁用<br><code>on</code> - 始终启用<br><code>non-main</code> - 仅子代理启用</td>
+</tr>
+<tr>
+<td><code>backend</code></td>
+<td>enum</td>
+<td><code>docker</code></td>
+<td>后端：<code>docker</code> / <code>ssh</code></td>
+</tr>
+<tr>
+<td><code>scope</code></td>
+<td>enum</td>
+<td><code>agent</code></td>
+<td>沙箱范围：<br><code>agent</code> - Agent 独享<br><code>session</code> - 会话独享<br><code>shared</code> - 全代理共享</td>
+</tr>
+<tr>
+<td><code>workspaceAccess</code></td>
+<td>enum</td>
+<td><code>none</code></td>
+<td>主工作区访问：<br><code>none</code> - 不允许<br><code>read</code> - 只读<br><code>readwrite</code> - 读写</td>
+</tr>
+<tr>
+<td><code>workspaceRoot</code></td>
+<td>string</td>
+<td>-</td>
+<td>沙箱工作区根目录</td>
+</tr>
+<tr>
+<td><code>docker.image</code></td>
+<td>string</td>
+<td><code>openclaw-sandbox:bookworm-slim</code></td>
+<td>Docker 镜像名</td>
+</tr>
+<tr>
+<td><code>docker.containerPrefix</code></td>
+<td>string</td>
+<td><code>openclaw-sbx-</code></td>
+<td>容器名前缀</td>
+</tr>
+<tr>
+<td><code>docker.workdir</code></td>
+<td>string</td>
+<td><code>/workspace</code></td>
+<td>容器内工作目录</td>
+</tr>
+<tr>
+<td><code>docker.readOnlyRoot</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>根文件系统只读</td>
+</tr>
+<tr>
+<td><code>docker.tmpfs</code></td>
+<td>string[]</td>
+<td>-</td>
+<td>用 tmpfs 挂载的目录</td>
+</tr>
+<tr>
+<td><code>docker.network</code></td>
+<td>string</td>
+<td><code>none</code></td>
+<td>网络权限：<code>none</code> / <code>bridge</code></td>
+</tr>
+<tr>
+<td><code>docker.user</code></td>
+<td>string</td>
+<td><code>1000:1000</code></td>
+<td>UID:GID</td>
+</tr>
+<tr>
+<td><code>docker.capDrop</code></td>
+<td>string[]</td>
+<td><code>["ALL"]</code></td>
+<td>删除的能力</td>
+</tr>
+<tr>
+<td><code>docker.env</code></td>
+<td>object</td>
+<td>-</td>
+<td>环境变量</td>
+</tr>
+<tr>
+<td><code>docker.setupCommand</code></td>
+<td>string</td>
+<td>-</td>
+<td>容器启动后运行的安装命令</td>
+</tr>
+<tr>
+<td><code>docker.pidsLimit</code></td>
+<td>number</td>
+<td><code>256</code></td>
+<td>进程数限制</td>
+</tr>
+<tr>
+<td><code>docker.memory</code></td>
+<td>string</td>
+<td><code>1g</code></td>
+<td>内存限制</td>
+</tr>
+<tr>
+<td><code>docker.memorySwap</code></td>
+<td>string</td>
+<td><code>2g</code></td>
+<td>交换分区限制</td>
+</tr>
+<tr>
+<td><code>docker.cpus</code></td>
+<td>number</td>
+<td><code>1</code></td>
+<td>CPU 核数限制</td>
+</tr>
+<tr>
+<td><code>ssh.target</code></td>
+<td>string</td>
+<td>-</td>
+<td>SSH 目标 <code>user@host:port</code></td>
+</tr>
+<tr>
+<td><code>ssh.command</code></td>
+<td>string</td>
+<td><code>ssh</code></td>
+<td>SSH 命令</td>
+</tr>
+<tr>
+<td><code>ssh.workspaceRoot</code></td>
+<td>string</td>
+<td>-</td>
+<td>远程工作区根目录</td>
+</tr>
+<tr>
+<td><code>ssh.strictHostKeyChecking</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>是否严格检查主机密钥</td>
+</tr>
+<tr>
+<td><code>browser.enabled</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>是否启用浏览器沙箱</td>
+</tr>
+<tr>
+<td><code>browser.image</code></td>
+<td>string</td>
+<td>-</td>
+<td>浏览器沙箱镜像</td>
+</tr>
+<tr>
+<td><code>browser.cdpPort</code></td>
+<td>number</td>
+<td><code>9222</code></td>
+<td>Chrome DevTools 端口</td>
+</tr>
+<tr>
+<td><code>browser.vncPort</code></td>
+<td>number</td>
+<td><code>5900</code></td>
+<td>VNC 端口</td>
+</tr>
+<tr>
+<td><code>browser.headless</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>是否无头模式</td>
+</tr>
+<tr>
+<td><code>browser.enableNoVnc</code></td>
+<td>boolean</td>
+<td><code>true</code></td>
+<td>是否启用 noVnc</td>
+</tr>
+<tr>
+<td><code>prune.idleHours</code></td>
+<td>number</td>
+<td><code>24</code></td>
+<td>空闲多少小时后清理</td>
+</tr>
+<tr>
+<td><code>prune.maxAgeDays</code></td>
+<td>number</td>
+<td><code>7</code></td>
+<td>最大保存天数</td>
+</tr>
+</tbody>
+</table>
+<p><strong>安全说明：</strong></p>
+<p>默认配置下，沙箱：
+- 根文件系统只读
+- 无网络
+- 所有能力被删除
+- 内存限制 1GB
+- 只允许有限数量进程</p>
+<p>这提供了很高的安全性，即使执行恶意代码也很难逃逸。</p>
+<hr />
+<h2 id="agent-list">Agent 列表配置 (list) <a id="agent-list"></a><a class="headerlink" href="#agent-list" title="Permanent link">&para;</a></h2>
+<p><code>agents.list</code> 是一个数组，每个元素定义一个具体的 Agent。</p>
+<h3 id="_11">基础标识配置 <a id="basic-id"></a><a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="p">{</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">        </span><span class="nv">default</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">        </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Main Agent&quot;</span><span class="p">,</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">        </span><span class="nv">enabled</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-16-10" name="__codelineno-16-10" href="#__codelineno-16-10"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-16-11" name="__codelineno-16-11" href="#__codelineno-16-11"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-16-12" name="__codelineno-16-12" href="#__codelineno-16-12"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>必需</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td>string</td>
+<td><strong>是</strong></td>
+<td>-</td>
+<td>稳定的 Agent ID，用于路由。只能包含字母、数字、连字符</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>boolean</td>
+<td>否</td>
+<td><code>false</code></td>
+<td>是否是默认 Agent。多个设置了 <code>default</code> 时，第一个生效</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>string</td>
+<td>否</td>
+<td>同 <code>id</code></td>
+<td>Agent 显示名称</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td>boolean</td>
+<td>否</td>
+<td><code>true</code></td>
+<td>是否启用，禁用后不会被使用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_12">覆盖默认配置 <a id="override-defaults"></a><a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>在 <code>defaults</code> 中定义的<strong>所有配置项</strong>，都可以在具体 Agent 中覆盖：</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="p">{</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="w">      </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-opus-4-6&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="w">      </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;low&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="w">      </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;non-main&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-17-10" name="__codelineno-17-10" href="#__codelineno-17-10"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;fast&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-11" name="__codelineno-17-11" href="#__codelineno-17-11"></a><span class="w">        </span><span class="nv">default</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-17-12" name="__codelineno-17-12" href="#__codelineno-17-12"></a><span class="w">        </span><span class="c1">// 覆盖模型</span>
+<a id="__codelineno-17-13" name="__codelineno-17-13" href="#__codelineno-17-13"></a><span class="w">        </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-sonnet-4-6&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-17-14" name="__codelineno-17-14" href="#__codelineno-17-14"></a><span class="w">        </span><span class="c1">// 覆盖思考深度</span>
+<a id="__codelineno-17-15" name="__codelineno-17-15" href="#__codelineno-17-15"></a><span class="w">        </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;off&quot;</span><span class="p">,</span>
+<a id="__codelineno-17-16" name="__codelineno-17-16" href="#__codelineno-17-16"></a><span class="w">        </span><span class="c1">// 覆盖沙箱</span>
+<a id="__codelineno-17-17" name="__codelineno-17-17" href="#__codelineno-17-17"></a><span class="w">        </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;off&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-17-18" name="__codelineno-17-18" href="#__codelineno-17-18"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-17-19" name="__codelineno-17-19" href="#__codelineno-17-19"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-17-20" name="__codelineno-17-20" href="#__codelineno-17-20"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-17-21" name="__codelineno-17-21" href="#__codelineno-17-21"></a><span class="p">}</span>
+</code></pre></div>
+<p>支持覆盖所有选项：
+- <code>workspace</code>、<code>repoRoot</code>、<code>agentDir</code>
+- <code>model</code>、<code>imageModel</code> 等模型配置
+- <code>skills</code> - 技能允许列表
+- <code>thinkingDefault</code>、<code>verboseDefault</code>、<code>elevatedDefault</code>
+- <code>compaction</code>、<code>contextPruning</code>
+- <code>sandbox</code>
+- 等等...</p>
+<h3 id="_13">技能配置 <a id="skills"></a><a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="p">{</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-18-4" name="__codelineno-18-4" href="#__codelineno-18-4"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-18-5" name="__codelineno-18-5" href="#__codelineno-18-5"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-18-6" name="__codelineno-18-6" href="#__codelineno-18-6"></a><span class="w">        </span><span class="nv">skills</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;docs-search&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;github&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;weather&quot;</span><span class="p">],</span>
+<a id="__codelineno-18-7" name="__codelineno-18-7" href="#__codelineno-18-7"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-18-8" name="__codelineno-18-8" href="#__codelineno-18-8"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-18-9" name="__codelineno-18-9" href="#__codelineno-18-9"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-18-10" name="__codelineno-18-10" href="#__codelineno-18-10"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skills</code></td>
+<td>string[]</td>
+<td>-</td>
+<td>允许的技能列表。不设置表示使用全局默认，空数组表示没有技能</td>
+</tr>
+</tbody>
+</table>
+<p>技能是由插件或模块提供的特定能力集合。只有在允许列表中的技能才能被 Agent 使用。</p>
+<h3 id="identity">身份配置 (identity) <a id="identity"></a><a class="headerlink" href="#identity" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="p">{</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-6" name="__codelineno-19-6" href="#__codelineno-19-6"></a><span class="w">        </span><span class="nv">identity</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-19-7" name="__codelineno-19-7" href="#__codelineno-19-7"></a><span class="w">          </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Samantha&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-8" name="__codelineno-19-8" href="#__codelineno-19-8"></a><span class="w">          </span><span class="nv">theme</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;helpful sloth&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-9" name="__codelineno-19-9" href="#__codelineno-19-9"></a><span class="w">          </span><span class="nv">emoji</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;🦥&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-10" name="__codelineno-19-10" href="#__codelineno-19-10"></a><span class="w">          </span><span class="nv">avatar</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;avatars/samantha.png&quot;</span><span class="p">,</span>
+<a id="__codelineno-19-11" name="__codelineno-19-11" href="#__codelineno-19-11"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-19-12" name="__codelineno-19-12" href="#__codelineno-19-12"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-19-13" name="__codelineno-19-13" href="#__codelineno-19-13"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-19-14" name="__codelineno-19-14" href="#__codelineno-19-14"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-19-15" name="__codelineno-19-15" href="#__codelineno-19-15"></a><span class="p">}</span>
+</code></pre></div>
+<p>身份配置用于：
+- 响应前缀显示
+- 多 Agent 对话中标识自己</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>identity.name</code></td>
+<td>string</td>
+<td>身份名称</td>
+</tr>
+<tr>
+<td><code>identity.theme</code></td>
+<td>string</td>
+<td>主题描述，一句话描述性格</td>
+</tr>
+<tr>
+<td><code>identity.emoji</code></td>
+<td>string</td>
+<td>Emoji 图标</td>
+</tr>
+<tr>
+<td><code>identity.avatar</code></td>
+<td>string</td>
+<td>头像图片路径</td>
+</tr>
+</tbody>
+</table>
+<h3 id="groupchat">群组聊天配置 (groupChat) <a id="group-chat"></a><a class="headerlink" href="#groupchat" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="p">{</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="w">        </span><span class="nv">groupChat</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="w">          </span><span class="nv">mentionPatterns</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;@openclaw&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;@bot&quot;</span><span class="p">],</span>
+<a id="__codelineno-20-8" name="__codelineno-20-8" href="#__codelineno-20-8"></a><span class="w">          </span><span class="nv">alwaysOn</span><span class="p">:</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<a id="__codelineno-20-9" name="__codelineno-20-9" href="#__codelineno-20-9"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-20-10" name="__codelineno-20-10" href="#__codelineno-20-10"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-20-11" name="__codelineno-20-11" href="#__codelineno-20-11"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-20-12" name="__codelineno-20-12" href="#__codelineno-20-12"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-20-13" name="__codelineno-20-13" href="#__codelineno-20-13"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>groupChat.mentionPatterns</code></td>
+<td>string[]</td>
+<td>-</td>
+<td>需要提及才能触发的模式列表</td>
+</tr>
+<tr>
+<td><code>groupChat.alwaysOn</code></td>
+<td>boolean</td>
+<td><code>false</code></td>
+<td>是否始终监听所有消息</td>
+</tr>
+</tbody>
+</table>
+<p>在群组聊天中，通常需要提及（@）Bot 才会回应。<code>mentionPatterns</code> 定义哪些模式会被识别为提及。</p>
+<p>如果设置 <code>alwaysOn: true</code>，Agent 会回应群组中所有消息。</p>
+<h3 id="runtime">运行时配置 (runtime) <a id="runtime"></a><a class="headerlink" href="#runtime" title="Permanent link">&para;</a></h3>
+<p>Agent 可以运行在外部 ACP（Agent Connect Protocol）服务上。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="p">{</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-21-4" name="__codelineno-21-4" href="#__codelineno-21-4"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-21-5" name="__codelineno-21-5" href="#__codelineno-21-5"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-21-6" name="__codelineno-21-6" href="#__codelineno-21-6"></a><span class="w">        </span><span class="nv">runtime</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-21-7" name="__codelineno-21-7" href="#__codelineno-21-7"></a><span class="w">          </span><span class="nv">type</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;acp&quot;</span><span class="p">,</span>
+<a id="__codelineno-21-8" name="__codelineno-21-8" href="#__codelineno-21-8"></a><span class="w">          </span><span class="nv">acp</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-21-9" name="__codelineno-21-9" href="#__codelineno-21-9"></a><span class="w">            </span><span class="nv">agent</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;codex&quot;</span><span class="p">,</span>
+<a id="__codelineno-21-10" name="__codelineno-21-10" href="#__codelineno-21-10"></a><span class="w">            </span><span class="nv">backend</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;acpx&quot;</span><span class="p">,</span>
+<a id="__codelineno-21-11" name="__codelineno-21-11" href="#__codelineno-21-11"></a><span class="w">            </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;persistent&quot;</span><span class="p">,</span>
+<a id="__codelineno-21-12" name="__codelineno-21-12" href="#__codelineno-21-12"></a><span class="w">            </span><span class="nv">cwd</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;/workspace/openclaw&quot;</span><span class="p">,</span>
+<a id="__codelineno-21-13" name="__codelineno-21-13" href="#__codelineno-21-13"></a><span class="w">            </span><span class="nv">env</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">&quot;KEY&quot;</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;value&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-21-14" name="__codelineno-21-14" href="#__codelineno-21-14"></a><span class="w">          </span><span class="p">},</span>
+<a id="__codelineno-21-15" name="__codelineno-21-15" href="#__codelineno-21-15"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-21-16" name="__codelineno-21-16" href="#__codelineno-21-16"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-21-17" name="__codelineno-21-17" href="#__codelineno-21-17"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-21-18" name="__codelineno-21-18" href="#__codelineno-21-18"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-21-19" name="__codelineno-21-19" href="#__codelineno-21-19"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>runtime.type</code></td>
+<td>enum</td>
+<td>运行时类型，目前支持 <code>acp</code></td>
+</tr>
+<tr>
+<td><code>runtime.acp.agent</code></td>
+<td>string</td>
+<td>远程 Agent ID</td>
+</tr>
+<tr>
+<td><code>runtime.acp.backend</code></td>
+<td>string</td>
+<td>ACP 后端名称</td>
+</tr>
+<tr>
+<td><code>runtime.acp.mode</code></td>
+<td>enum</td>
+<td><code>persistent</code> / <code>one-shot</code></td>
+</tr>
+<tr>
+<td><code>runtime.acp.cwd</code></td>
+<td>string</td>
+<td>工作目录</td>
+</tr>
+<tr>
+<td><code>runtime.acp.env</code></td>
+<td>object</td>
+<td>环境变量</td>
+</tr>
+</tbody>
+</table>
+<p>如果不配置 <code>runtime</code>，Agent 在 OpenClaw 进程内运行。</p>
+<h3 id="subagents">子代理配置 (subagents) <a id="subagents"></a><a class="headerlink" href="#subagents" title="Permanent link">&para;</a></h3>
+<p>配置当前 Agent 允许生成哪些子代理。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="p">{</span>
+<a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="w">        </span><span class="nv">subagents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a><span class="w">          </span><span class="nv">allowAgents</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;*&quot;</span><span class="p">],</span>
+<a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="w">          </span><span class="nv">denyAgents</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;secure&quot;</span><span class="p">],</span>
+<a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="w">          </span><span class="nv">maxDepth</span><span class="p">:</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span>
+<a id="__codelineno-22-10" name="__codelineno-22-10" href="#__codelineno-22-10"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-22-11" name="__codelineno-22-11" href="#__codelineno-22-11"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-22-12" name="__codelineno-22-12" href="#__codelineno-22-12"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-22-13" name="__codelineno-22-13" href="#__codelineno-22-13"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-22-14" name="__codelineno-22-14" href="#__codelineno-22-14"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>subagents.allowAgents</code></td>
+<td>string[]</td>
+<td>-</td>
+<td>允许生成的 Agent ID 列表，<code>["*"]</code> 允许全部</td>
+</tr>
+<tr>
+<td><code>subagents.denyAgents</code></td>
+<td>string[]</td>
+<td><code>[]</code></td>
+<td>禁止生成的 Agent ID 列表</td>
+</tr>
+<tr>
+<td><code>subagents.maxDepth</code></td>
+<td>number</td>
+<td><code>3</code></td>
+<td>最大嵌套深度，防止无限递归</td>
+</tr>
+</tbody>
+</table>
+<p>允许 Agent 生成并委派任务给其他子 Agent。</p>
+<h3 id="tools">工具权限配置 (tools) <a id="tools-config"></a><a class="headerlink" href="#tools" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="p">{</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">        </span><span class="nv">tools</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">          </span><span class="nv">profile</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;coding&quot;</span><span class="p">,</span>
+<a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="w">          </span><span class="nv">allow</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;browser&quot;</span><span class="p">],</span>
+<a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w">          </span><span class="nv">deny</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;canvas&quot;</span><span class="p">],</span>
+<a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="w">          </span><span class="nv">elevated</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">enabled</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-23-13" name="__codelineno-23-13" href="#__codelineno-23-13"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-23-14" name="__codelineno-23-14" href="#__codelineno-23-14"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-23-15" name="__codelineno-23-15" href="#__codelineno-23-15"></a><span class="p">}</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>类型</th>
+<th>默认值</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tools.profile</code></td>
+<td>string</td>
+<td>-</td>
+<td>工具配置文件，可选：<code>minimal</code>、<code>coding</code>、<code>messaging</code>、<code>full</code></td>
+</tr>
+<tr>
+<td><code>tools.allow</code></td>
+<td>string[]</td>
+<td><code>[]</code></td>
+<td>额外允许的工具/工具组</td>
+</tr>
+<tr>
+<td><code>tools.deny</code></td>
+<td>string[]</td>
+<td><code>[]</code></td>
+<td>禁止的工具/工具组</td>
+</tr>
+<tr>
+<td><code>tools.elevated.enabled</code></td>
+<td>boolean</td>
+<td>-</td>
+<td>是否启用高级权限工具</td>
+</tr>
+</tbody>
+</table>
+<p><strong>工具 profile 说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>包含工具组</th>
+<th>使用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>minimal</code></td>
+<td>只有 <code>session_status</code></td>
+<td>简单对话</td>
+</tr>
+<tr>
+<td><code>coding</code></td>
+<td><code>group:fs</code>, <code>group:runtime</code>, <code>group:web</code>, <code>group:sessions</code>, <code>group:memory</code></td>
+<td>代码开发</td>
+</tr>
+<tr>
+<td><code>messaging</code></td>
+<td><code>group:messaging</code>, <code>sessions_list</code> 等</td>
+<td>消息转发</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td>全部工具</td>
+<td>完全开放</td>
+</tr>
+</tbody>
+</table>
+<p><strong>工具分组：</strong></p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>工具类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>group:runtime</code></td>
+<td><code>exec</code>（执行命令）、<code>process</code></td>
+</tr>
+<tr>
+<td><code>group:fs</code></td>
+<td><code>read</code>、<code>write</code>、<code>edit</code>（文件操作）</td>
+</tr>
+<tr>
+<td><code>group:sessions</code></td>
+<td>会话管理相关</td>
+</tr>
+<tr>
+<td><code>group:memory</code></td>
+<td>记忆搜索、读取</td>
+</tr>
+<tr>
+<td><code>group:web</code></td>
+<td>网页搜索、获取</td>
+</tr>
+<tr>
+<td><code>group:ui</code></td>
+<td>浏览器、画布</td>
+</tr>
+<tr>
+<td><code>group:automation</code></td>
+<td>定时任务、网关管理</td>
+</tr>
+<tr>
+<td><code>group:messaging</code></td>
+<td>消息发送</td>
+</tr>
+<tr>
+<td><code>group:media</code></td>
+<td>图片生成、语音转文字</td>
+</tr>
+</tbody>
+</table>
+<p>权限检查顺序：<code>deny</code> &gt; <code>allow</code> &gt; profile 默认。</p>
+<hr />
+<h2 id="_14">完整配置示例 <a id="full-example"></a><a class="headerlink" href="#_14" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="p">{</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">  </span><span class="nv">agents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">    </span><span class="nv">defaults</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">      </span><span class="nv">workspace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/.openclaw/workspace&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="w">      </span><span class="nv">skills</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;github&quot;</span><span class="p">],</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">      </span><span class="nv">contextInjection</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;always&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="w">      </span><span class="nv">bootstrapMaxChars</span><span class="p">:</span><span class="w"> </span><span class="mf">20000</span><span class="p">,</span>
+<a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="w">      </span><span class="nv">bootstrapTotalMaxChars</span><span class="p">:</span><span class="w"> </span><span class="mf">150000</span><span class="p">,</span>
+<a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="w">      </span><span class="nv">imageMaxDimensionPx</span><span class="p">:</span><span class="w"> </span><span class="mf">1200</span><span class="p">,</span>
+<a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="w">      </span><span class="nv">userTimezone</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;Asia/Shanghai&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="w">      </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="w">        </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-opus-4-6&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-13" name="__codelineno-24-13" href="#__codelineno-24-13"></a><span class="w">        </span><span class="nv">fallbacks</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;openai/gpt-5.4&quot;</span><span class="p">],</span>
+<a id="__codelineno-24-14" name="__codelineno-24-14" href="#__codelineno-24-14"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-24-15" name="__codelineno-24-15" href="#__codelineno-24-15"></a><span class="w">      </span><span class="nv">imageModel</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-16" name="__codelineno-24-16" href="#__codelineno-24-16"></a><span class="w">        </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;openai/gpt-5o&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-17" name="__codelineno-24-17" href="#__codelineno-24-17"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-24-18" name="__codelineno-24-18" href="#__codelineno-24-18"></a><span class="w">      </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;low&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-19" name="__codelineno-24-19" href="#__codelineno-24-19"></a><span class="w">      </span><span class="nv">verboseDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;off&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-20" name="__codelineno-24-20" href="#__codelineno-24-20"></a><span class="w">      </span><span class="nv">elevatedDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;on&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-21" name="__codelineno-24-21" href="#__codelineno-24-21"></a><span class="w">      </span><span class="nv">timeoutSeconds</span><span class="p">:</span><span class="w"> </span><span class="mf">600</span><span class="p">,</span>
+<a id="__codelineno-24-22" name="__codelineno-24-22" href="#__codelineno-24-22"></a><span class="w">      </span><span class="nv">maxConcurrent</span><span class="p">:</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span>
+<a id="__codelineno-24-23" name="__codelineno-24-23" href="#__codelineno-24-23"></a><span class="w">      </span><span class="nv">compaction</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-24" name="__codelineno-24-24" href="#__codelineno-24-24"></a><span class="w">        </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;safeguard&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-25" name="__codelineno-24-25" href="#__codelineno-24-25"></a><span class="w">        </span><span class="nv">reserveTokensFloor</span><span class="p">:</span><span class="w"> </span><span class="mf">24000</span><span class="p">,</span>
+<a id="__codelineno-24-26" name="__codelineno-24-26" href="#__codelineno-24-26"></a><span class="w">        </span><span class="nv">memoryFlush</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-27" name="__codelineno-24-27" href="#__codelineno-24-27"></a><span class="w">          </span><span class="nv">enabled</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-24-28" name="__codelineno-24-28" href="#__codelineno-24-28"></a><span class="w">          </span><span class="nv">softThresholdTokens</span><span class="p">:</span><span class="w"> </span><span class="mf">6000</span><span class="p">,</span>
+<a id="__codelineno-24-29" name="__codelineno-24-29" href="#__codelineno-24-29"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-24-30" name="__codelineno-24-30" href="#__codelineno-24-30"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-24-31" name="__codelineno-24-31" href="#__codelineno-24-31"></a><span class="w">      </span><span class="nv">contextPruning</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-32" name="__codelineno-24-32" href="#__codelineno-24-32"></a><span class="w">        </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;cache-ttl&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-33" name="__codelineno-24-33" href="#__codelineno-24-33"></a><span class="w">        </span><span class="nv">ttl</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;1h&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-34" name="__codelineno-24-34" href="#__codelineno-24-34"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-24-35" name="__codelineno-24-35" href="#__codelineno-24-35"></a><span class="w">      </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-36" name="__codelineno-24-36" href="#__codelineno-24-36"></a><span class="w">        </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;non-main&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-37" name="__codelineno-24-37" href="#__codelineno-24-37"></a><span class="w">        </span><span class="nv">backend</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;docker&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-38" name="__codelineno-24-38" href="#__codelineno-24-38"></a><span class="w">        </span><span class="nv">scope</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;agent&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-39" name="__codelineno-24-39" href="#__codelineno-24-39"></a><span class="w">        </span><span class="nv">workspaceAccess</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;none&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-40" name="__codelineno-24-40" href="#__codelineno-24-40"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-24-41" name="__codelineno-24-41" href="#__codelineno-24-41"></a><span class="w">    </span><span class="p">},</span>
+<a id="__codelineno-24-42" name="__codelineno-24-42" href="#__codelineno-24-42"></a><span class="w">    </span><span class="nv">list</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<a id="__codelineno-24-43" name="__codelineno-24-43" href="#__codelineno-24-43"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-24-44" name="__codelineno-24-44" href="#__codelineno-24-44"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-45" name="__codelineno-24-45" href="#__codelineno-24-45"></a><span class="w">        </span><span class="nv">default</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-24-46" name="__codelineno-24-46" href="#__codelineno-24-46"></a><span class="w">        </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;主助手&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-47" name="__codelineno-24-47" href="#__codelineno-24-47"></a><span class="w">        </span><span class="nv">workspace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/.openclaw/workspace-main&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-48" name="__codelineno-24-48" href="#__codelineno-24-48"></a><span class="w">        </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-opus-4-6&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-24-49" name="__codelineno-24-49" href="#__codelineno-24-49"></a><span class="w">        </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;high&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-50" name="__codelineno-24-50" href="#__codelineno-24-50"></a><span class="w">        </span><span class="nv">identity</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-51" name="__codelineno-24-51" href="#__codelineno-24-51"></a><span class="w">          </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;OpenClaw&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-52" name="__codelineno-24-52" href="#__codelineno-24-52"></a><span class="w">          </span><span class="nv">emoji</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;🦀&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-53" name="__codelineno-24-53" href="#__codelineno-24-53"></a><span class="w">          </span><span class="nv">theme</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;capable AI assistant&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-54" name="__codelineno-24-54" href="#__codelineno-24-54"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-24-55" name="__codelineno-24-55" href="#__codelineno-24-55"></a><span class="w">        </span><span class="nv">skills</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;docs-search&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;github&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;websearch&quot;</span><span class="p">],</span>
+<a id="__codelineno-24-56" name="__codelineno-24-56" href="#__codelineno-24-56"></a><span class="w">        </span><span class="nv">groupChat</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-57" name="__codelineno-24-57" href="#__codelineno-24-57"></a><span class="w">          </span><span class="nv">mentionPatterns</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;@openclaw&quot;</span><span class="p">],</span>
+<a id="__codelineno-24-58" name="__codelineno-24-58" href="#__codelineno-24-58"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-24-59" name="__codelineno-24-59" href="#__codelineno-24-59"></a><span class="w">        </span><span class="nv">tools</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-60" name="__codelineno-24-60" href="#__codelineno-24-60"></a><span class="w">          </span><span class="nv">profile</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;coding&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-61" name="__codelineno-24-61" href="#__codelineno-24-61"></a><span class="w">          </span><span class="nv">allow</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;browser&quot;</span><span class="p">],</span>
+<a id="__codelineno-24-62" name="__codelineno-24-62" href="#__codelineno-24-62"></a><span class="w">          </span><span class="nv">elevated</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">enabled</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-24-63" name="__codelineno-24-63" href="#__codelineno-24-63"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-24-64" name="__codelineno-24-64" href="#__codelineno-24-64"></a><span class="w">        </span><span class="nv">subagents</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-65" name="__codelineno-24-65" href="#__codelineno-24-65"></a><span class="w">          </span><span class="nv">allowAgents</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;*&quot;</span><span class="p">],</span>
+<a id="__codelineno-24-66" name="__codelineno-24-66" href="#__codelineno-24-66"></a><span class="w">          </span><span class="nv">maxDepth</span><span class="p">:</span><span class="w"> </span><span class="mf">3</span><span class="p">,</span>
+<a id="__codelineno-24-67" name="__codelineno-24-67" href="#__codelineno-24-67"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-24-68" name="__codelineno-24-68" href="#__codelineno-24-68"></a><span class="w">        </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;non-main&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-24-69" name="__codelineno-24-69" href="#__codelineno-24-69"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-24-70" name="__codelineno-24-70" href="#__codelineno-24-70"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-24-71" name="__codelineno-24-71" href="#__codelineno-24-71"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;fast&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-72" name="__codelineno-24-72" href="#__codelineno-24-72"></a><span class="w">        </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;快速回复&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-73" name="__codelineno-24-73" href="#__codelineno-24-73"></a><span class="w">        </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-sonnet-4-6&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-24-74" name="__codelineno-24-74" href="#__codelineno-24-74"></a><span class="w">        </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;low&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-75" name="__codelineno-24-75" href="#__codelineno-24-75"></a><span class="w">        </span><span class="nv">tools</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-76" name="__codelineno-24-76" href="#__codelineno-24-76"></a><span class="w">          </span><span class="nv">profile</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;minimal&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-77" name="__codelineno-24-77" href="#__codelineno-24-77"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-24-78" name="__codelineno-24-78" href="#__codelineno-24-78"></a><span class="w">        </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;off&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-24-79" name="__codelineno-24-79" href="#__codelineno-24-79"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-24-80" name="__codelineno-24-80" href="#__codelineno-24-80"></a><span class="w">      </span><span class="p">{</span>
+<a id="__codelineno-24-81" name="__codelineno-24-81" href="#__codelineno-24-81"></a><span class="w">        </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;coder&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-82" name="__codelineno-24-82" href="#__codelineno-24-82"></a><span class="w">        </span><span class="nv">name</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;代码专家&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-83" name="__codelineno-24-83" href="#__codelineno-24-83"></a><span class="w">        </span><span class="nv">workspace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/Projects&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-84" name="__codelineno-24-84" href="#__codelineno-24-84"></a><span class="w">        </span><span class="nv">repoRoot</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/Projects&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-85" name="__codelineno-24-85" href="#__codelineno-24-85"></a><span class="w">        </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-opus-4-6&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-24-86" name="__codelineno-24-86" href="#__codelineno-24-86"></a><span class="w">        </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;high&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-87" name="__codelineno-24-87" href="#__codelineno-24-87"></a><span class="w">        </span><span class="nv">elevatedDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;on&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-88" name="__codelineno-24-88" href="#__codelineno-24-88"></a><span class="w">        </span><span class="nv">tools</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-24-89" name="__codelineno-24-89" href="#__codelineno-24-89"></a><span class="w">          </span><span class="nv">profile</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;coding&quot;</span><span class="p">,</span>
+<a id="__codelineno-24-90" name="__codelineno-24-90" href="#__codelineno-24-90"></a><span class="w">          </span><span class="nv">allow</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;browser&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;group:runtime&quot;</span><span class="p">],</span>
+<a id="__codelineno-24-91" name="__codelineno-24-91" href="#__codelineno-24-91"></a><span class="w">        </span><span class="p">},</span>
+<a id="__codelineno-24-92" name="__codelineno-24-92" href="#__codelineno-24-92"></a><span class="w">        </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;on&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-24-93" name="__codelineno-24-93" href="#__codelineno-24-93"></a><span class="w">      </span><span class="p">},</span>
+<a id="__codelineno-24-94" name="__codelineno-24-94" href="#__codelineno-24-94"></a><span class="w">    </span><span class="p">],</span>
+<a id="__codelineno-24-95" name="__codelineno-24-95" href="#__codelineno-24-95"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-24-96" name="__codelineno-24-96" href="#__codelineno-24-96"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="_15">常见用例配置 <a id="common-use-cases"></a><a class="headerlink" href="#_15" title="Permanent link">&para;</a></h2>
+<h3 id="1">场景 1：追求质量的主助手<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="p">{</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="w">  </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;main&quot;</span><span class="p">,</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">  </span><span class="nv">default</span><span class="p">:</span><span class="w"> </span><span class="k">true</span><span class="p">,</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">  </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-opus-4-6&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="w">  </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;high&quot;</span><span class="p">,</span>
+<a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">  </span><span class="nv">elevatedDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;on&quot;</span><span class="p">,</span>
+<a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">  </span><span class="nv">tools</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">profile</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;coding&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="w">  </span><span class="nv">contextTokens</span><span class="p">:</span><span class="w"> </span><span class="mf">200000</span><span class="p">,</span>
+<a id="__codelineno-25-9" name="__codelineno-25-9" href="#__codelineno-25-9"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="2">场景 2：快速响应助手<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="p">{</span>
+<a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="w">  </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;fast&quot;</span><span class="p">,</span>
+<a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">  </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-sonnet-4-6&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">  </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;low&quot;</span><span class="p">,</span>
+<a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="w">  </span><span class="nv">tools</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">profile</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;minimal&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="w">  </span><span class="nv">timeoutSeconds</span><span class="p">:</span><span class="w"> </span><span class="mf">120</span><span class="p">,</span>
+<a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="w">  </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;off&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="3-agent">场景 3：专门的代码开发 Agent<a class="headerlink" href="#3-agent" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="p">{</span>
+<a id="__codelineno-27-2" name="__codelineno-27-2" href="#__codelineno-27-2"></a><span class="w">  </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;coder&quot;</span><span class="p">,</span>
+<a id="__codelineno-27-3" name="__codelineno-27-3" href="#__codelineno-27-3"></a><span class="w">  </span><span class="nv">workspace</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/code/project&quot;</span><span class="p">,</span>
+<a id="__codelineno-27-4" name="__codelineno-27-4" href="#__codelineno-27-4"></a><span class="w">  </span><span class="nv">repoRoot</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;~/code/project&quot;</span><span class="p">,</span>
+<a id="__codelineno-27-5" name="__codelineno-27-5" href="#__codelineno-27-5"></a><span class="w">  </span><span class="nv">model</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">primary</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;anthropic/claude-opus-4-6&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-27-6" name="__codelineno-27-6" href="#__codelineno-27-6"></a><span class="w">  </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;high&quot;</span><span class="p">,</span>
+<a id="__codelineno-27-7" name="__codelineno-27-7" href="#__codelineno-27-7"></a><span class="w">  </span><span class="nv">elevatedDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;on&quot;</span><span class="p">,</span>
+<a id="__codelineno-27-8" name="__codelineno-27-8" href="#__codelineno-27-8"></a><span class="w">  </span><span class="nv">tools</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-27-9" name="__codelineno-27-9" href="#__codelineno-27-9"></a><span class="w">    </span><span class="nv">profile</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;coding&quot;</span><span class="p">,</span>
+<a id="__codelineno-27-10" name="__codelineno-27-10" href="#__codelineno-27-10"></a><span class="w">    </span><span class="nv">allow</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;group:runtime&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;browser&quot;</span><span class="p">],</span>
+<a id="__codelineno-27-11" name="__codelineno-27-11" href="#__codelineno-27-11"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-27-12" name="__codelineno-27-12" href="#__codelineno-27-12"></a><span class="w">  </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;on&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-27-13" name="__codelineno-27-13" href="#__codelineno-27-13"></a><span class="p">}</span>
+</code></pre></div>
+<h3 id="4">场景 4：只读文档问答<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="p">{</span>
+<a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="w">  </span><span class="nv">id</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;docs&quot;</span><span class="p">,</span>
+<a id="__codelineno-28-3" name="__codelineno-28-3" href="#__codelineno-28-3"></a><span class="w">  </span><span class="nv">skills</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;docs-search&quot;</span><span class="p">],</span>
+<a id="__codelineno-28-4" name="__codelineno-28-4" href="#__codelineno-28-4"></a><span class="w">  </span><span class="nv">thinkingDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;medium&quot;</span><span class="p">,</span>
+<a id="__codelineno-28-5" name="__codelineno-28-5" href="#__codelineno-28-5"></a><span class="w">  </span><span class="nv">elevatedDefault</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;off&quot;</span><span class="p">,</span>
+<a id="__codelineno-28-6" name="__codelineno-28-6" href="#__codelineno-28-6"></a><span class="w">  </span><span class="nv">tools</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-28-7" name="__codelineno-28-7" href="#__codelineno-28-7"></a><span class="w">    </span><span class="nv">profile</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;minimal&quot;</span><span class="p">,</span>
+<a id="__codelineno-28-8" name="__codelineno-28-8" href="#__codelineno-28-8"></a><span class="w">    </span><span class="nv">allow</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;docs-search&quot;</span><span class="p">],</span>
+<a id="__codelineno-28-9" name="__codelineno-28-9" href="#__codelineno-28-9"></a><span class="w">    </span><span class="nv">deny</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s">&quot;group:fs&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;group:runtime&quot;</span><span class="p">],</span>
+<a id="__codelineno-28-10" name="__codelineno-28-10" href="#__codelineno-28-10"></a><span class="w">  </span><span class="p">},</span>
+<a id="__codelineno-28-11" name="__codelineno-28-11" href="#__codelineno-28-11"></a><span class="w">  </span><span class="nv">sandbox</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nv">mode</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;off&quot;</span><span class="w"> </span><span class="p">},</span>
+<a id="__codelineno-28-12" name="__codelineno-28-12" href="#__codelineno-28-12"></a><span class="p">}</span>
+</code></pre></div>
+<hr />
+<h2 id="_16">下一步<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h2>
+<ul>
+<li>回到 <a href="../">首页</a> 看完整目录</li>
+<li>查看 <a href="../02-openclawjson-config/">openclaw.json 完整配置项参考</a> 了解其他配置</li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+  <script>var tabs=__md_get("__tabs");if(Array.isArray(tabs))e:for(var set of document.querySelectorAll(".tabbed-set")){var labels=set.querySelector(".tabbed-labels");for(var tab of tabs)for(var label of labels.getElementsByTagName("label"))if(label.innerText.trim()===tab){var input=document.getElementById(label.htmlFor);input.checked=!0;continue e}}</script>
+
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      OpenClaw Wiki
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.expand", "toc.integrate", "search.suggest", "search.highlight", "content.tabs.link", "content.code.annotation", "content.code.copy"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
