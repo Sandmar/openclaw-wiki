@@ -27,8 +27,9 @@ OpenClaw 是一个多渠道 AI 网关，支持可扩展的消息集成。它允�
 
 - [04 - Agent 配置详解](./04-agent-config-detailed.md)
 - [05 - Channel 配置详解](./05-channel-config-detailed.md)
-- [06 - Skill 配置详解](./06-skill-config-detailed.md)
-- [07 - Plugins 插件配置详解](./07-plugins-config-detailed.md)
+- [06 - Models 配置详解](./06-models-config-detailed.md)
+- [07 - Skill 配置详解](./07-skill-config-detailed.md)
+- [08 - Plugins 插件配置详解](./08-plugins-config-detailed.md)
 ### 第三部分：会话与记忆详解  
 - [01 - 会话与记忆工作流程](./session-and-memory/01-session-and-memory-workflow.md)
 - [02 - OpenClaw 上下文记忆优化](./session-and-memory/02-OpenClaw-Context-Memory-Optimization.md)

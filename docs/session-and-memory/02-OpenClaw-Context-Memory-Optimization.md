@@ -4,6 +4,8 @@ OpenClaw 设计了一套分层的上下文管理和自动记忆巩固机制，�
 
 本文梳理了各模块的工作流程、触发机制、配置项，并给出基于大上下文窗口模型的优化方案。
 
+> **版本信息**：本文适配 OpenClaw **2026.4.14** 版本，配置结构已对照官方 schema 修正。
+
 ---
 
 ## 一、架构总览
@@ -114,12 +116,11 @@ type AgentCompactionConfig = {
   reserveTokensFloor?: number;         // 为新对话保留的最小 token 数
   maxHistoryShare?: number;            // 历史最大占上下文窗口比例
   recentTurnsPreserve?: number;        // 保留最近 N 轮完整对话不压缩
-  truncateAfterCompaction?: boolean;   // 是否截断源文件移除已压缩消息
   qualityGuard?: {
     enabled?: boolean;
     maxRetries?: number;               // 质量不达标重试次数
   };
-  identifierPolicy?: AgentCompactionIdentifierPolicy; // 是否保留角色标识
+  identifierPolicy?: "strict" | "off" | "custom"; // 是否保留角色标识
   memoryFlush?: {
     enabled?: boolean;
     softThresholdTokens?: number;      // 低于此阈值触发内存刷新
@@ -129,13 +130,19 @@ type AgentCompactionConfig = {
 };
 ```
 
+> **版本变更**：
+> - `identifierPolicy` 仅允许 `strict`/`off`/`custom`，不支持 `preserve-all`
+> - `truncateAfterCompaction` 功能已实现但尚未在配置 schema 开放，不能配置
+
 #### 核心常量
 
 ```typescript
+// 源码常量，无需配置
 const BASE_CHUNK_RATIO = 0.4;        // 基础分块比例
 const MIN_CHUNK_RATIO = 0.15;        // 最小分块比例
 const SAFETY_MARGIN = 1.2;           // 安全余量
 const SUMMARIZATION_OVERHEAD_TOKENS = 4096; // 摘要预留开销
+const MAX_OVERFLOW_COMPACTION_ATTEMPTS = 10; // 单次运行最大溢出压缩尝试次数 (2026.4.14 默认已是 10，之前版本为 3)
 ```
 
 ---
@@ -177,7 +184,7 @@ const SUMMARIZATION_OVERHEAD_TOKENS = 4096; // 摘要预留开销
 | diversity | 0.8 | 被越多不同查询召回，分越高 |
 | recency | 1.5 | 越近被召回，分越高（半衰期衰减） |
 | consolidation | 1.2 | 跨多天被召回，分越高 |
-| conceptual | 0.5 | 提取到概念标签越多，分越高 |
+| conceptual | 0.5 | 提取到的概念标签越多分越高 |
 
 #### 触发动作
 - **记录信号**：每次 `memory_search` 自动触发
@@ -186,6 +193,8 @@ const SUMMARIZATION_OVERHEAD_TOKENS = 4096; // 摘要预留开销
 
 #### 配置项
 
+> **版本变更**：`memoryCore` 配置不放在 `agents.defaults`，而是放在 `skills.entries.memory-core.config`
+
 ```typescript
 type ShortTermPromotionConfig = {
   enabled?: boolean;
@@ -193,6 +202,15 @@ type ShortTermPromotionConfig = {
   minRecallCount?: number;     // 最小召回次数
   minUniqueQueries?: number;   // 最小唯一查询数
   runEveryHours?: number;      // 运行间隔小时
+};
+
+type DreamingConfig = {
+  enabled?: boolean;
+  startHour?: number;          // 窗口开始时间（24小时制）
+  endHour?: number;            // 窗口结束时间
+  repairEnabled?: boolean;     // 是否启用索引修复
+  narrativeConsolidation?: boolean; // 是否启用叙事整合
+  maxConsolidationPerNight?: number; // 每晚最大整合数
 };
 ```
 
@@ -212,102 +230,180 @@ type ShortTermPromotionConfig = {
 - 每日在配置的时间窗口内自动触发（建议凌晨空闲时段）
 - 限制每晚最大整合数量，避免消耗过多 token
 
-#### 配置项
-
-```typescript
-type DreamingConfig = {
-  enabled?: boolean;
-  startHour?: number;          // 窗口开始时间（24小时制）
-  endHour?: number;            // 窗口结束时间
-  repairEnabled?: boolean;     // 是否启用索引修复
-  narrativeConsolidation?: boolean; // 是否启用叙事整合
-  maxConsolidationPerNight?: number; // 每晚最大整合数
-};
-```
-
 ---
 
 ## 三、通用优化配置
 
-以下是针对 **256K 大上下文窗口模型** 经过验证的优化配置，可直接用在 `agents.defaults`：
+> **版本变更**（2026.4.14）：
+> - `contextLimits` 配置项不存在，已移除
+> - `memorySearch` 不支持 `autoInject`/`maxResults`/`minScore`/`embeddingsCache`，只保留 `enabled`
+> - `memoryCore` 配置移到 `skills.entries.memory-core.config`
+> - `identifierPolicy` 使用合法值 `strict`
+> - `MAX_OVERFLOW_COMPACTION_ATTEMPTS` 源码默认是 3
+
+以下是针对 **256K 大上下文窗口模型** 经过验证的优化配置：
 
 ```json
 {
-  "contextPruning": {
-    "mode": "cache-ttl",
-    "ttl": "45m",
-    "keepLastAssistants": 8,
-    "softTrimRatio": 0.35,
-    "hardClearRatio": 0.7,
-    "softTrim": {
-      "maxChars": 25000,
-      "headChars": 5000,
-      "tailChars": 5000
-    },
-    "hardClear": {
-      "enabled": true,
-      "placeholder": "[Outdated tool output pruned to save context space]"
-    },
-    "tools": {
-      "deny": ["memory_search", "memory_get"]
+  "agents": {
+    "defaults": {
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "45m",
+        "keepLastAssistants": 8,
+        "softTrimRatio": 0.35,
+        "hardClearRatio": 0.7,
+        "minPrunableToolChars": 20000,
+        "softTrim": {
+          "maxChars": 25000,
+          "headChars": 5000,
+          "tailChars": 5000
+        },
+        "hardClear": {
+          "enabled": true,
+          "placeholder": "[Outdated tool output pruned to save context space]"
+        },
+        "tools": {
+          "deny": ["memory_search", "memory_get"]
+        }
+      },
+      "compaction": {
+        "mode": "safeguard",
+        "reserveTokensFloor": 32000,
+        "maxHistoryShare": 0.72,
+        "recentTurnsPreserve": 8,
+        "qualityGuard": {
+          "enabled": true,
+          "maxRetries": 2
+        },
+        "identifierPolicy": "strict",
+        "memoryFlush": {
+          "enabled": true,
+          "softThresholdTokens": 8000,
+          "prompt": "Write any lasting notes to memory/YYYY-MM-DD.md; include key decisions, findings, and conclusions. reply with NO_REPLY if nothing needs to be stored durably.",
+          "systemPrompt": "Session nearing compaction. Extract and store durable memories now."
+        }
+      },
+      "memorySearch": {
+        "enabled": true
+      },
+      "startupContext": {
+        "enabled": true,
+        "applyOn": ["new", "reset"],
+        "dailyMemoryDays": 3,
+        "maxFileChars": 2000,
+        "maxTotalChars": 4000
+      },
+      "skills": ["memory-core"]
     }
   },
-  "compaction": {
-    "mode": "safeguard",
-    "reserveTokensFloor": 32000,
-    "maxHistoryShare": 0.72,
-    "recentTurnsPreserve": 8,
-    "truncateAfterCompaction": true,
-    "qualityGuard": {
-      "enabled": true,
-      "maxRetries": 2
-    },
-    "identifierPolicy": "preserve-all",
-    "memoryFlush": {
-      "enabled": true,
-      "softThresholdTokens": 8000,
-      "prompt": "Write any lasting notes to memory/YYYY-MM-DD.md; include key decisions, findings, and conclusions. reply with NO_REPLY if nothing needs to be stored durably.",
-      "systemPrompt": "Session nearing compaction. Extract and store durable memories now."
+  "skills": {
+    "entries": {
+      "memory-core": {
+        "enabled": true,
+        "config": {
+          "dreaming": {
+            "enabled": true,
+            "startHour": 1,
+            "endHour": 6,
+            "repairEnabled": true,
+            "narrativeConsolidation": true,
+            "maxConsolidationPerNight": 5
+          },
+          "shortTermPromotion": {
+            "enabled": true,
+            "minScore": 0.75,
+            "minRecallCount": 3,
+            "minUniqueQueries": 2,
+            "runEveryHours": 24
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+**针对 159K 上下文窗口** 请使用这个调整版：
+
+```json
+{
+  "agents": {
+    "defaults": {
+      "contextPruning": {
+        "mode": "cache-ttl",
+        "ttl": "45m",
+        "keepLastAssistants": 5,
+        "softTrimRatio": 0.3,
+        "hardClearRatio": 0.6,
+        "minPrunableToolChars": 15000,
+        "softTrim": {
+          "maxChars": 15000,
+          "headChars": 3000,
+          "tailChars": 3000
+        },
+        "hardClear": {
+          "enabled": true,
+          "placeholder": "[Outdated tool output pruned to save context space]"
+        },
+        "tools": {
+          "deny": ["memory_search", "memory_get"]
+        }
+      },
+      "compaction": {
+        "mode": "safeguard",
+        "reserveTokensFloor": 32000,
+        "maxHistoryShare": 0.68,
+        "recentTurnsPreserve": 5,
+        "qualityGuard": {
+          "enabled": true,
+          "maxRetries": 2
+        },
+        "identifierPolicy": "strict",
+        "memoryFlush": {
+          "enabled": true,
+          "softThresholdTokens": 8000,
+          "prompt": "Write any lasting notes to memory/YYYY-MM-DD.md; include key decisions, findings, and conclusions. reply with NO_REPLY if nothing needs to be stored durably.",
+          "systemPrompt": "Session nearing compaction. Extract and store durable memories now."
+        }
+      },
+      "memorySearch": {
+        "enabled": true
+      },
+      "startupContext": {
+        "enabled": true,
+        "applyOn": ["new", "reset"],
+        "dailyMemoryDays": 2,
+        "maxFileChars": 1500,
+        "maxTotalChars": 3000
+      },
+      "skills": ["memory-core"]
     }
   },
-  "contextLimits": {
-    "memoryGetMaxChars": 20000,
-    "toolResultMaxChars": 24000,
-    "postCompactionMaxChars": 2500,
-    "memoryGetDefaultLines": 150
-  },
-  "memorySearch": {
-    "enabled": true,
-    "autoInject": "when-relevant",
-    "maxResults": 8,
-    "minScore": 0.6,
-    "embeddingsCache": true
-  },
-  "startupContext": {
-    "enabled": true,
-    "applyOn": ["new", "reset"],
-    "dailyMemoryDays": 3,
-    "maxFileChars": 2000,
-    "maxTotalChars": 4000
-  },
-  "memoryCore": {
-    "dreaming": {
-      "enabled": true,
-      "startHour": 1,
-      "endHour": 6,
-      "repairEnabled": true,
-      "narrativeConsolidation": true,
-      "maxConsolidationPerNight": 5
-    },
-    "shortTermPromotion": {
-      "enabled": true,
-      "minScore": 0.75,
-      "minRecallCount": 3,
-      "minUniqueQueries": 2,
-      "runEveryHours": 24
+  "skills": {
+    "entries": {
+      "memory-core": {
+        "enabled": true,
+        "config": {
+          "dreaming": {
+            "enabled": true,
+            "startHour": 1,
+            "endHour": 6,
+            "repairEnabled": true,
+            "narrativeConsolidation": true,
+            "maxConsolidationPerNight": 3
+          },
+          "shortTermPromotion": {
+            "enabled": true,
+            "minScore": 0.75,
+            "minRecallCount": 3,
+            "minUniqueQueries": 2,
+            "runEveryHours": 24
+          }
+        }
+      }
     }
-  },
-  "skills": ["memory-core"]
+  }
 }
 ```
 
@@ -318,13 +414,14 @@ type DreamingConfig = {
 ### 为什么这么配置？
 
 1. **提前剪枝，延缓压缩**：通过上下文剪枝提前清理过期大输出，避免频繁全量压缩，保持对话连贯性
-2. **利用大窗口，保留更多最近对话**：`recentTurnsPreserve: 8` 让最近对话完整保留，不丢失细节
-3. **主动触发压缩**：`maxHistoryShare: 0.72` 在 72% 占用时就触发压缩，避免临近溢出才处理
-4. **截断源文件**：`truncateAfterCompaction: true` 防止会话 JSONL 文件无限增长
-5. **适配大窗口放大限制**：`toolResultMaxChars`/`memoryGetMaxChars` 适当放大，充分利用上下文空间
-6. **自动注入记忆**：`memorySearch.autoInject: "when-relevant"` 让相关长期记忆自动进入上下文，提升跨会话连贯性
-7. **启动带最近记忆**：`startupContext` 让 `/new`/`/reset` 新会话自动带上最近 3 天的笔记，不会断片
-8. **自动沉淀**：短期升级+梦境整理让高频知识自动进入长期记忆，减少手动整理负担
+2. **利用大窗口，保留更多最近对话**：`recentTurnsPreserve` 让最近对话完整保留，不丢失细节
+3. **主动触发压缩**：`maxHistoryShare` 在 68%-72% 占用时就触发压缩，避免临近溢出才处理
+4. **适配窗口大小**：根据总上下文调整各参数上限，充分利用空间又避免溢出
+5. **自动记忆功能全开**：
+   - `memorySearch` 启用，自动搜索相关记忆
+   - `startupContext` 启用，`/new`/`/reset` 自动带最近笔记，不会断片
+   - `memory-core` 开启自动短期升级 + 凌晨梦境整理，自动沉淀高频知识
+6. **当前版本已默认**：`MAX_OVERFLOW_COMPACTION_ATTEMPTS = 3` 默认压缩3次，避免直接重置会话
 
 ---
 
@@ -332,9 +429,9 @@ type DreamingConfig = {
 
 | 技能/插件 | 作用 | 启用方式 |
 |-----------|------|----------|
-| `memory-core` | 提供短期记忆自动升级、梦境整理能力 | `agents.defaults.skills: ["memory-core"]` |
+| `memory-core` | 提供短期记忆自动升级、梦境整理能力 | `agents.defaults.skills: ["memory-core"]` + `skills.entries.memory-core` 配置 |
 | （内置） | 上下文剪枝 | 在配置中添加 `contextPruning` 启用 |
-| （内置） | 自动内存搜索注入 | 在配置中添加 `memorySearch` 启用 |
+| （内置） | 自动内存搜索 | 在配置中添加 `memorySearch` 启用 |
 
 ---
 
@@ -348,3 +445,12 @@ OpenClaw 的设计思路是**分层渐进 + 统计驱动 + 自动化**：
 - 高适配：针对不同大小的上下文窗口可以调整参数充分利用空间
 
 通过这套机制，可以在保持上下文紧凑的同时，持续沉淀重要信息，长期使用中会越来越"懂"你的知识体系。
+
+---
+
+## 七、已知问题
+
+### TTS 开启导致 token 爆炸
+- **现象**：开启 `/tts on` 后，完整音频 base64 数据会保留在上下文中，token 快速增长，容易耗尽压缩次数触发会话重置
+- **状态**：issue 已提交，等待官方修复
+- **临时方案**：不用 TTS 时关闭 `/tts off`

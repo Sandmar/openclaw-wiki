@@ -1032,5 +1032,5 @@ OpenClaw 支持在群组/频道/话题级别覆盖配置，实现精细的访问
 ## 下一步
 
 - 回到 [首页](./index.md) 看完整目录
-- 查看 [Agent 配置详解](./03-agent-config-detailed.md) 了解 Agent 配置
+- 查看 [Agent 配置详解](./04-agent-config-detailed.md) 了解 Agent 配置
 - 查看 [openclawjson 完整配置项参考](./02-openclawjson-config.md) 快速查阅所有配置
